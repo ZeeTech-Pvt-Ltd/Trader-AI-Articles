@@ -89,12 +89,22 @@ export default function LeadForm({ endpoint, offerName, platform }) {
 
   const set = (key) => (e) => setValues((v) => ({ ...v, [key]: e.target.value }))
 
+  // Always return a phone WITH a country code: E.164 when valid, otherwise
+  // prefix the detected country's dial code to the typed digits.
+  const e164Fallback = (raw) => {
+    const digits = String(raw || '').replace(/[^\d]/g, '')
+    if (!digits) return ''
+    const dial = itiRef.current?.getSelectedCountry?.()?.dialCode
+    if (dial && !digits.startsWith(dial)) return `+${dial}${digits}`
+    return dial ? `+${digits}` : digits
+  }
+
   const resolvePhone = async () => {
     const iti = itiRef.current
     if (!iti) return phoneRef.current?.value || ''
     try {
       if (iti.isValidNumber()) return iti.getNumber()
-      return phoneRef.current?.value || ''
+      return e164Fallback(phoneRef.current?.value)
     } catch {
       if (!utilsLoadedRef.current && pendingUtilsRef.current) {
         const loaded = await Promise.race([
@@ -110,7 +120,7 @@ export default function LeadForm({ endpoint, offerName, platform }) {
           }
         }
       }
-      return phoneRef.current?.value || ''
+      return e164Fallback(phoneRef.current?.value)
     }
   }
 
