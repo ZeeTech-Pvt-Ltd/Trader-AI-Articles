@@ -3236,7 +3236,7 @@ main:has(.funnel-cta) ~ .footer {
 
 /* ---------- in-article lead form (MarketScope-style card, brand recolored) ---------- */
 
-#ms-lead{max-width:560px;margin:24px auto;font-family:inherit}
+#ms-lead{max-width:100%;margin:24px 0;font-family:inherit}
 #ms-lead *{box-sizing:border-box}
 #ms-lead .msl-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 #ms-lead .msl-msg{margin:0;font-size:14px;font-weight:600;color:var(--msl-muted)}
