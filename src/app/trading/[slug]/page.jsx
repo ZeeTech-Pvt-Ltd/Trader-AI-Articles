@@ -4,6 +4,7 @@ import { RATING_DIMENSIONS, SITE } from '../../../data/site.js'
 import { readArchive, getReviewByPath, getReviewBySlug, getReviewFull } from '../../../lib/server-data.js'
 import { jsonld, reviewJsonLd, breadcrumbJsonLd } from '../../../lib/seo.js'
 import CtaButton from '../../../components/CtaButton.jsx'
+import LeadFormLoader from '../../../components/LeadFormLoader.jsx'
 import VerdictChip from '../../../components/VerdictChip.jsx'
 import Stars from '../../../components/Stars.jsx'
 import Scorecard from '../../../components/Scorecard.jsx'
@@ -71,7 +72,10 @@ export default async function ReviewArticlePage({ params }) {
 
   const related = archive.byRating.filter((r) => r.slug !== entry.slug).slice(0, 2)
   const notPublished = /none published|not published|not applicable/i
-  const ctaUrl = review.ctaUrl || `/go/${review.keyword || review.slug}`
+  // With an in-article lead form configured, every CTA anchors to it.
+  const ctaUrl = review.leadFormEndpoint
+    ? '#lead-form'
+    : review.ctaUrl || `/go/${review.keyword || review.slug}`
   const subScores = RATING_DIMENSIONS.map((d) => [d.name, entry.scorecard[d.key]])
 
   return (
@@ -230,6 +234,14 @@ export default async function ReviewArticlePage({ params }) {
               </p>
               <CtaButton label="Open Your Free Account" to={ctaUrl} />
             </div>
+
+            {review.leadFormEndpoint && (
+              <LeadFormLoader
+                endpoint={review.leadFormEndpoint}
+                offerName={`${review.keyword || review.slug}-TAI`}
+                platform={review.name}
+              />
+            )}
 
             <h2>Frequently asked questions</h2>
             <FaqList items={review.faqs} />
