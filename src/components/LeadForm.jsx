@@ -7,9 +7,10 @@ import 'intl-tel-input/dist/css/intlTelInput.min.css'
 
 // In-article lead form - the MarketScope designed card, recolored with the
 // site's brand palette and using the site's built intl-tel-input phone field
-// (auto country, E.164). Posts JSON to the lead endpoint; on success the
-// visitor is taken to /thank-you.
-const ENDPOINT_FALLBACK = 'https://market.newvectorai.com/api/lead-form'
+// (auto country, E.164). Posts JSON to the lead endpoint (meridianc, the
+// same integration as the working Gemeos funnel); on success the visitor is
+// taken to /thank-you.
+const ENDPOINT_FALLBACK = 'https://meridianc-au.com/webactive-gb.php'
 
 const WORDS = { firstName: 'first name', lastName: 'last name', email: 'email', phone: 'phone number' }
 const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i
@@ -134,36 +135,23 @@ export default function LeadForm({ endpoint, offerName, platform }) {
     setStatus('sending')
     setMessage('Sending…')
     try {
+      const country = itiRef.current?.getSelectedCountry?.()?.iso2 || 'gb'
       const res = await fetch(endpoint || ENDPOINT_FALLBACK, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        // Same payload contract as the working Gemeos funnel.
         body: JSON.stringify({
-          first_name: values.firstName.trim(),
-          last_name: values.lastName.trim(),
+          firstName: values.firstName.trim(),
+          lastName: values.lastName.trim(),
           email: values.email.trim(),
           phone,
-          website: '',
-          page: window.location.href,
-          variant: 'b',
+          country,
+          offerName,
+          domain: 'traderai.ai',
         }),
       })
-      let data = null
-      try {
-        data = await res.json()
-      } catch {
-        /* non-JSON */
-      }
-      if (data?.ok) {
-        router.push('/thank-you')
-        return
-      }
-      if (res.status === 422 && data?.errors) {
-        setErrors(Object.fromEntries(data.errors.map((k) => [k, WORDS[k] || k])))
-        setMessage(`Please check your ${data.errors.map((k) => WORDS[k] || k).join(', ')}.`)
-      } else {
-        setMessage('Something went wrong. Please try again in a few minutes.')
-      }
-      setStatus('err')
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      router.push('/thank-you')
     } catch {
       setMessage('Something went wrong. Please try again in a few minutes.')
       setStatus('err')
