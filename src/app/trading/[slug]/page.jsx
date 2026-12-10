@@ -72,10 +72,8 @@ export default async function ReviewArticlePage({ params }) {
 
   const related = archive.byRating.filter((r) => r.slug !== entry.slug).slice(0, 2)
   const notPublished = /none published|not published|not applicable/i
-  // With an in-article lead form configured, every CTA anchors to it.
-  const ctaUrl = review.leadFormEndpoint
-    ? '#lead-form'
-    : review.ctaUrl || `/go/${review.keyword || review.slug}`
+  // Every review page carries the in-article lead form - all CTAs anchor to it.
+  const ctaUrl = '#lead-form'
   const subScores = RATING_DIMENSIONS.map((d) => [d.name, entry.scorecard[d.key]])
 
   return (
