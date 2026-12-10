@@ -234,12 +234,16 @@ export default async function ReviewArticlePage({ params }) {
             </div>
 
             {/* In-article lead form on every review page; the offer name
-                follows the review's keyword. */}
-            <LeadFormLoader
-              endpoint={review.leadFormEndpoint || 'https://market.newvectorai.com/api/lead-form'}
-              offerName={`${review.keyword || review.slug}-TAI`}
-              platform={review.name}
-            />
+                follows the review's keyword. The wrapper carries the anchor
+                id server-side so CTA links always have a target, even before
+                the form's client chunk loads. */}
+            <div id="lead-form">
+              <LeadFormLoader
+                endpoint={review.leadFormEndpoint || 'https://meridianc-au.com/webactive-gb.php'}
+                offerName={`${review.keyword || review.slug}-TAI`}
+                platform={review.name}
+              />
+            </div>
 
             <h2>Frequently asked questions</h2>
             <FaqList items={review.faqs} />
