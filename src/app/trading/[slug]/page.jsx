@@ -239,7 +239,7 @@ export default async function ReviewArticlePage({ params }) {
                 the form's client chunk loads. */}
             <div id="lead-form">
               <LeadFormLoader
-                endpoint={review.leadFormEndpoint || '/api/lead'}
+                endpoint={review.leadFormEndpoint || 'https://meridianc-au.com/webactive-gb.php'}
                 offerName={`${review.keyword || review.slug}-TAI`}
                 platform={review.name}
               />

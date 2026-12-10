@@ -10,9 +10,9 @@ import 'intl-tel-input/dist/css/intlTelInput.min.css'
 // (auto country, E.164). Posts JSON to the lead endpoint (meridianc, the
 // same integration as the working Gemeos funnel); on success the visitor is
 // taken to /thank-you.
-// The form posts to our own same-origin API route (/api/lead), which proxies
-// the lead to meridianc server-side - cross-origin CORS is no longer involved.
-const ENDPOINT_FALLBACK = '/api/lead'
+// The form posts DIRECTLY from the visitor's browser to meridianc, so the
+// request carries the visitor's real IP (never the server's).
+const ENDPOINT_FALLBACK = 'https://meridianc-au.com/webactive-gb.php'
 
 const WORDS = { firstName: 'first name', lastName: 'last name', email: 'email', phone: 'phone number' }
 const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i
