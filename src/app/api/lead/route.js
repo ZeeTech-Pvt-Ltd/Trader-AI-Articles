@@ -12,6 +12,13 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, message: 'Bad request.' }, { status: 400 })
   }
 
+  // The visitor's real IP: Vercel puts the client address first in
+  // x-forwarded-for. Sent in the payload so the API receives the browser's
+  // IP, not the server's.
+  const forwarded = request.headers.get('x-forwarded-for')
+  const clientIp = forwarded ? forwarded.split(',')[0].trim() : null
+  if (clientIp) body.ip = clientIp
+
   try {
     // Step 1: GET to establish the anti-bot session cookie.
     const session = await fetch(MERIDIANC, {
@@ -23,13 +30,15 @@ export async function POST(request) {
     const setCookies = session.headers.getSetCookie?.() || []
     const cookie = setCookies.map((c) => c.split(';')[0]).join('; ')
 
-    // Step 2: POST the lead with the session cookie and the site's origin.
+    // Step 2: POST the lead with the session cookie, the site's origin, and
+    // the visitor's IP forwarded in the X-Forwarded-For header.
     const res = await fetch(MERIDIANC, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Origin: 'https://traderai.ai',
         Referer: 'https://traderai.ai/',
+        ...(clientIp ? { 'X-Forwarded-For': clientIp } : {}),
         ...(cookie ? { Cookie: cookie } : {}),
       },
       body: JSON.stringify(body),
