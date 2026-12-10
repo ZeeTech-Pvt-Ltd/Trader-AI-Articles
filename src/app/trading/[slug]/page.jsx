@@ -235,13 +235,13 @@ export default async function ReviewArticlePage({ params }) {
               <CtaButton label="Open Your Free Account" to={ctaUrl} />
             </div>
 
-            {review.leadFormEndpoint && (
-              <LeadFormLoader
-                endpoint={review.leadFormEndpoint}
-                offerName={`${review.keyword || review.slug}-TAI`}
-                platform={review.name}
-              />
-            )}
+            {/* In-article lead form on every review page; the offer name
+                follows the review's keyword. */}
+            <LeadFormLoader
+              endpoint={review.leadFormEndpoint || 'https://market.newvectorai.com/api/lead-form'}
+              offerName={`${review.keyword || review.slug}-TAI`}
+              platform={review.name}
+            />
 
             <h2>Frequently asked questions</h2>
             <FaqList items={review.faqs} />
