@@ -10,7 +10,9 @@ import 'intl-tel-input/dist/css/intlTelInput.min.css'
 // (auto country, E.164). Posts JSON to the lead endpoint (meridianc, the
 // same integration as the working Gemeos funnel); on success the visitor is
 // taken to /thank-you.
-const ENDPOINT_FALLBACK = 'https://meridianc-au.com/webactive-gb.php'
+// The form posts to our own same-origin API route (/api/lead), which proxies
+// the lead to meridianc server-side - cross-origin CORS is no longer involved.
+const ENDPOINT_FALLBACK = '/api/lead'
 
 const WORDS = { firstName: 'first name', lastName: 'last name', email: 'email', phone: 'phone number' }
 const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i
@@ -150,7 +152,13 @@ export default function LeadForm({ endpoint, offerName, platform }) {
           domain: 'traderai.ai',
         }),
       })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      let data = null
+      try {
+        data = await res.json()
+      } catch {
+        /* non-JSON */
+      }
+      if (!res.ok || data?.ok === false) throw new Error(`HTTP ${res.status}`)
       router.push('/thank-you')
     } catch {
       setMessage('Something went wrong. Please try again in a few minutes.')
