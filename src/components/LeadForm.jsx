@@ -147,19 +147,19 @@ export default function LeadForm({ endpoint, offerName, platform }) {
     setStatus('sending')
     setMessage('Sending…')
     try {
-      const country = itiRef.current?.getSelectedCountry?.()?.iso2 || 'gb'
       const res = await fetch(endpoint || ENDPOINT_FALLBACK, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        // Same payload contract as the working Gemeos funnel.
+        // Exact lead format required by the campaign.
         body: JSON.stringify({
+          email: values.email.trim(),
           firstName: values.firstName.trim(),
           lastName: values.lastName.trim(),
-          email: values.email.trim(),
           phone,
-          country,
           offerName,
-          domain: 'traderai.ai',
+          custom1: 'https://traderai.ai/',
+          custom2: window.location.href,
+          custom3: 'b',
         }),
       })
       let data = null
