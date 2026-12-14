@@ -12,7 +12,7 @@ export default {
   deck: 'UltraTrade AI is worth testing - and a poor fit for anyone expecting passive, guaranteed returns. This review is about the distance between those two things.',
   date: 'Sep 11, 2026',
   readTime: '9 min read',
-  byline: 'Takashi Kotegawa',
+  byline: 'Chris Coverdale',
   accent: '#b91c1c',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

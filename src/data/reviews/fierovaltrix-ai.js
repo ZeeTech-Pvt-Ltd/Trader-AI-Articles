@@ -12,7 +12,7 @@ export default {
   deck: 'The product looks solid, the demo works and the entry is low. The template marks in its own copy are the part you should read twice.',
   date: 'Sep 11, 2026',
   readTime: '10 min read',
-  byline: 'George Soros',
+  byline: 'Chris Coverdale',
   accent: '#e11d48',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

@@ -12,7 +12,7 @@ export default {
   deck: 'Finarvex arrived in 2026 with the standard package and almost no paperwork behind it. For a platform asking for your money, that ratio matters.',
   date: 'Sep 14, 2026',
   readTime: '9 min read',
-  byline: 'Stanley Druckenmiller',
+  byline: 'Chris Coverdale',
   accent: '#9f1239',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

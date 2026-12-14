@@ -12,7 +12,7 @@ export default {
   deck: 'The page recommends Cerfinax, and the page is paid by Cerfinax signups. That does not make the product bad - it makes the recommendation worthless, and this review does the checking instead.',
   date: 'Sep 14, 2026',
   readTime: '9 min read',
-  byline: 'Adam Khoo',
+  byline: 'Chris Coverdale',
   accent: '#d97706',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

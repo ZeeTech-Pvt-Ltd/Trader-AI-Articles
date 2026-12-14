@@ -12,7 +12,7 @@ export default {
   deck: 'Nordiqo AI shares a name with another platform in this index - and a template with most of them. The gaps are the same too, and this review maps them.',
   date: 'Sep 15, 2026',
   readTime: '9 min read',
-  byline: 'Stanley Druckenmiller',
+  byline: 'Chris Coverdale',
   accent: '#7c2d12',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

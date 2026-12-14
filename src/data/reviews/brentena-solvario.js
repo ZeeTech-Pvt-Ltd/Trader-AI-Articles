@@ -12,7 +12,7 @@ export default {
   deck: 'The review calls itself unbiased, and every section links to the same affiliate signup. One of those two things is true. This review figures out which.',
   date: 'Sep 15, 2026',
   readTime: '9 min read',
-  byline: 'Jesse Livermore',
+  byline: 'Chris Coverdale',
   accent: '#854d0e',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

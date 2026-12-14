@@ -12,7 +12,7 @@ export default {
   deck: 'The Kryp promises round-the-clock support, then lists its help desk as "7" in its own spec table. Seven what? The page never says - and that is this review in miniature.',
   date: 'Sep 14, 2026',
   readTime: '9 min read',
-  byline: 'Takashi Kotegawa',
+  byline: 'Chris Coverdale',
   accent: '#dc2626',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

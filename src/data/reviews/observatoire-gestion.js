@@ -12,7 +12,7 @@ export default {
   deck: 'The page carries headings like "A Observatoire Gestion Pricing: Costs, Fees…" - twice the subject, half the grammar. The money it asks for is real, and this review holds it to the same standard.',
   date: 'Sep 14, 2026',
   readTime: '9 min read',
-  byline: 'George Soros',
+  byline: 'Chris Coverdale',
   accent: '#0f766e',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

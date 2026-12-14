@@ -12,7 +12,7 @@ export default {
   deck: 'The page promises "A honest evaluation" and delivers the same template as a dozen others in this index. One of those things it got right by accident.',
   date: 'Sep 14, 2026',
   readTime: '9 min read',
-  byline: 'Jesse Livermore',
+  byline: 'Chris Coverdale',
   accent: '#a16207',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

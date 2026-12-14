@@ -12,7 +12,7 @@ export default {
   deck: 'The published material opens with two near-identical paragraphs, and its sub-scores do not average to its overall rating. When the numbers and the words both misbehave, this review checks the product twice.',
   date: 'Sep 14, 2026',
   readTime: '9 min read',
-  byline: 'Shay Huang',
+  byline: 'Chris Coverdale',
   accent: '#be123c',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

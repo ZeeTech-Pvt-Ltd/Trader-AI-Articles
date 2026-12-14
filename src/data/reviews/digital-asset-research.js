@@ -12,7 +12,7 @@ export default {
   deck: 'The name sounds like a research desk. The page is a signup funnel. That gap between the two is what this review measures.',
   date: 'Sep 11, 2026',
   readTime: '9 min read',
-  byline: 'Adam Khoo',
+  byline: 'Chris Coverdale',
   accent: '#92400e',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

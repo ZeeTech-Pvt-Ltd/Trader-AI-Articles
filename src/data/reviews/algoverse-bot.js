@@ -12,7 +12,7 @@ export default {
   deck: 'AlgoVerse Bot says its asset selection suits users who want more than crypto spot markets - then lists ten crypto assets and nothing else. This review follows that thread.',
   date: 'Sep 14, 2026',
   readTime: '9 min read',
-  byline: 'Jesse Livermore',
+  byline: 'Chris Coverdale',
   accent: '#a16207',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

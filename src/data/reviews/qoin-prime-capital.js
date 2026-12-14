@@ -14,7 +14,7 @@ export default {
   deck: 'Qoin Prime Capital promises AI signals, a $250 start and broker-backed execution. We read every public page - and the polish on the surface is doing a lot of work.',
   date: 'Sep 11, 2026',
   readTime: '9 min read',
-  byline: 'Stanley Druckenmiller',
+  byline: 'Chris Coverdale',
   accent: '#ea580c',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

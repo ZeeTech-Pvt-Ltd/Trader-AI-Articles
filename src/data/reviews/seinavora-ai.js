@@ -12,7 +12,7 @@ export default {
   deck: 'Seinavora AI is a genuine platform. That answers one question and raises a harder one: whether genuine and profitable are the same thing. They are not.',
   date: 'Sep 14, 2026',
   readTime: '10 min read',
-  byline: 'Jim Simons',
+  byline: 'Chris Coverdale',
   accent: '#b45309',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

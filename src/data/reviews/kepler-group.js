@@ -12,7 +12,7 @@ export default {
   deck: 'Kepler Group is built for the cautious beginner: a guided onboarding, a demo first, and a $250 floor. This review checks whether the guidance holds up past the signup.',
   date: 'Sep 11, 2026',
   readTime: '9 min read',
-  byline: 'Shay Huang',
+  byline: 'Chris Coverdale',
   accent: '#7c2d12',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

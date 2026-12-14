@@ -12,7 +12,7 @@ export default {
   deck: 'The page says zero platform fees, then concedes broker spreads are "the real cost". Both sentences are true. Only one of them is in the headline.',
   date: 'Sep 14, 2026',
   readTime: '10 min read',
-  byline: 'Paul Tudor Jones',
+  byline: 'Chris Coverdale',
   accent: '#92400e',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

@@ -14,7 +14,7 @@ export default {
   deck: 'Sfronundrun BTC promises AI signals across ten crypto assets, a $250 start and a demo account. We read every page it publishes - and the fine print is where the story gets interesting.',
   date: 'Sep 12, 2026',
   readTime: '9 min read',
-  byline: 'Paul Tudor Jones',
+  byline: 'Chris Coverdale',
   accent: '#c2410c',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

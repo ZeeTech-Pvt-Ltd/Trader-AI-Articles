@@ -17,7 +17,7 @@ export default {
   deck: 'SkvivrelanATOM promises AI-driven market analysis, a $250 start, a demo account and payouts within a day. We read every public page, and the details behind the promises are where this review gets interesting.',
   date: 'Sep 14, 2026',
   readTime: '9 min read',
-  byline: 'George Soros',
+  byline: 'Chris Coverdale',
   accent: '#b45309',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

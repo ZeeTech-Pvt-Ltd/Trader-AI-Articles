@@ -12,7 +12,7 @@ export default {
   deck: 'The platform page promises "A In-Depth Analysis" - and the grammar of that heading is the grammar of everything else on the page. This review reads between the lines.',
   date: 'Sep 15, 2026',
   readTime: '9 min read',
-  byline: 'George Soros',
+  byline: 'Chris Coverdale',
   accent: '#c2410c',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

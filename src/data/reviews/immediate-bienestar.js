@@ -12,7 +12,7 @@ export default {
   deck: 'The page promises "a easy onboarding" and "A honest evaluation". A money page should be the one place grammar is perfect - and this one is not. That is where this review starts.',
   date: 'Sep 15, 2026',
   readTime: '10 min read',
-  byline: 'Paul Tudor Jones',
+  byline: 'Chris Coverdale',
   accent: '#b91c1c',
   verdict: 'CAUTION - LIMITED DISCLOSURE',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

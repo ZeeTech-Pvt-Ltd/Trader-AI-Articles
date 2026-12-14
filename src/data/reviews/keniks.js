@@ -12,7 +12,7 @@ export default {
   deck: 'The same 4.6 figure is used for the platform score and for "early community response". One number, two meanings - and only one of them is a score. This review unpacks which.',
   date: 'Sep 14, 2026',
   readTime: '9 min read',
-  byline: 'Jim Simons',
+  byline: 'Chris Coverdale',
   accent: '#e11d48',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

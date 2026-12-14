@@ -12,7 +12,7 @@ export default {
   deck: 'The platform pages still carry unfilled template placeholders in their own restriction wording, and the help desk figure is a bare "7". Those two details set the tone for this review.',
   date: 'Sep 15, 2026',
   readTime: '10 min read',
-  byline: 'Shay Huang',
+  byline: 'Chris Coverdale',
   accent: '#9a3412',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

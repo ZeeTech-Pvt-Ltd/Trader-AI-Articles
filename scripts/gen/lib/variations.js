@@ -1,16 +1,9 @@
 // Numeric facts and editorial parameters per article, all seeded by slug.
 import { int, pick } from './rng.js'
 
+// Every article carries the site's editorial byline - no third-party names.
 export const BYLINES = [
-  'George Soros',
-  'Jesse Livermore',
-  'Paul Tudor Jones',
-  'Jim Simons',
-  'Stanley Druckenmiller',
   'Chris Coverdale',
-  'Takashi Kotegawa',
-  'Shay Huang',
-  'Adam Khoo',
 ]
 
 export const ACCENTS = [

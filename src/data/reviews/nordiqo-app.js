@@ -12,7 +12,7 @@ export default {
   deck: 'One section lists one restricted country, another lists three. The help desk is a bare "7". When a platform spec table cannot agree with itself, this review takes the skepticism it has earned.',
   date: 'Sep 15, 2026',
   readTime: '9 min read',
-  byline: 'Jim Simons',
+  byline: 'Chris Coverdale',
   accent: '#9f1239',
   verdict: 'CAUTION - LIMITED DISCLOSURE',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

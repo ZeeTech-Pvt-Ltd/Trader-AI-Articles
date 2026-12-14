@@ -14,7 +14,7 @@ export default {
   deck: 'Die Finance promises AI-assisted trading with a $250 start, a demo account and next-day withdrawals. We read every page it publishes - and the gaps between the promises are where this review lives.',
   date: 'Sep 11, 2026',
   readTime: '10 min read',
-  byline: 'Jim Simons',
+  byline: 'Chris Coverdale',
   accent: '#d97706',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

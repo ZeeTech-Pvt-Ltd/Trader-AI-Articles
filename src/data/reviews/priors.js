@@ -12,7 +12,7 @@ export default {
   deck: 'Priors pitches itself to newcomers and veterans alike, but its strongest case is for the experienced trader who wants a second set of eyes - not a replacement for them.',
   date: 'Sep 14, 2026',
   readTime: '9 min read',
-  byline: 'Paul Tudor Jones',
+  byline: 'Chris Coverdale',
   accent: '#854d0e',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

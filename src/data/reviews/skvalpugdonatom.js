@@ -14,7 +14,7 @@ export default {
   deck: 'SkvalpugdonATOM promises AI-driven signals, a $250 start and a demo account to learn on. We read every public page, and the quiet parts are where this review earns its keep.',
   date: 'Sep 14, 2026',
   readTime: '9 min read',
-  byline: 'Jesse Livermore',
+  byline: 'Chris Coverdale',
   accent: '#9a3412',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

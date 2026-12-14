@@ -237,9 +237,9 @@ for (const { review, generated } of all) {
 if (generatedCount > 0) {
   const share = cautionCount / generatedCount
   check(share >= 0.015 && share <= 0.05, `CAUTION share ${(share * 100).toFixed(1)}% outside 1.5-5%`)
-  const expected = generatedCount / 9
+  // All articles carry the single editorial byline.
   for (const [byline, count] of bylineCounts) {
-    check(Math.abs(count - expected) / expected < 0.1, `byline ${byline} at ${count}, expected ~${Math.round(expected)}`)
+    check(count === generatedCount, `byline ${byline} at ${count}, expected ${generatedCount}`)
   }
 }
 

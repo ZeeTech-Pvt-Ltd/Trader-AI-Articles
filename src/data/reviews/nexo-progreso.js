@@ -12,7 +12,7 @@ export default {
   deck: 'The source material opens by announcing that "this review of Nexo Progreso reviews what the trading solution actually delivers". The sentence reviews itself, and so should you.',
   date: 'Sep 15, 2026',
   readTime: '10 min read',
-  byline: 'Adam Khoo',
+  byline: 'Chris Coverdale',
   accent: '#b45309',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',

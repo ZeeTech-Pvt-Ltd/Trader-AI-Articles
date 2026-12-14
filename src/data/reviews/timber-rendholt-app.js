@@ -12,7 +12,7 @@ export default {
   deck: 'The platform calls itself "a early-stage system" in its own material - and then asks for your money anyway. This review takes the admission seriously.',
   date: 'Sep 15, 2026',
   readTime: '10 min read',
-  byline: 'Takashi Kotegawa',
+  byline: 'Chris Coverdale',
   accent: '#0f766e',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions (lists conflict)',
