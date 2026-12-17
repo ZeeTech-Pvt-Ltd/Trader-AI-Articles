@@ -154,16 +154,18 @@ export default function LeadForm({ endpoint, offerName, platform }) {
       const res = await fetch(endpoint || ENDPOINT_FALLBACK, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        // Exact lead format required by the campaign.
+        // Exact lead format required by the campaign. Every value is dynamic:
+        // custom1 is the site's own origin, custom2 the actual page URL.
+        // custom3 (A/B variant) is deliberately omitted while no variant is
+        // in use - the campaign rule is that empty custom fields are not sent.
         body: JSON.stringify({
           email: values.email.trim(),
           firstName: values.firstName.trim(),
           lastName: values.lastName.trim(),
           phone,
           offerName,
-          custom1: 'https://traderai.ai/',
+          custom1: `${window.location.origin}/`,
           custom2: window.location.href,
-          custom3: 'b',
         }),
       })
       let data = null

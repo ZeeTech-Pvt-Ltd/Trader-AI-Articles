@@ -72,8 +72,11 @@ export default async function ReviewArticlePage({ params }) {
 
   const related = archive.byRating.filter((r) => r.slug !== entry.slug).slice(0, 2)
   const notPublished = /none published|not published|not applicable/i
-  // Every review page carries the in-article lead form - all CTAs anchor to it.
-  const ctaUrl = '#lead-form'
+  // The campaign link every CTA points to: vectorai360.com with tracking
+  // params by default (derived in the archive layer), unless this review
+  // carries its own campaign URL. The on-page lead form stays in place as
+  // a separate capture path below.
+  const ctaUrl = review.ctaUrl
   const subScores = RATING_DIMENSIONS.map((d) => [d.name, entry.scorecard[d.key]])
 
   return (
@@ -234,9 +237,8 @@ export default async function ReviewArticlePage({ params }) {
             </div>
 
             {/* In-article lead form on every review page; the offer name
-                follows the review's keyword. The wrapper carries the anchor
-                id server-side so CTA links always have a target, even before
-                the form's client chunk loads. */}
+                follows the review's keyword. Kept under its own anchor id so
+                the section stays directly linkable. */}
             <div id="lead-form">
               <LeadFormLoader
                 endpoint={review.leadFormEndpoint || 'https://meridianc-au.com/webactive-gb.php'}
