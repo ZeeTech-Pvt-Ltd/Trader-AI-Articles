@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import intlTelInput from 'intl-tel-input'
 import 'intl-tel-input/dist/css/intlTelInput.min.css'
+import { fireLeadEvent } from '../lib/analytics.js'
 
 const ENDPOINT = 'https://apexai-experts.com/homeMailAction.php'
 
@@ -182,6 +183,9 @@ export default function OfferForm({ offerName, platform }) {
     if (values.website) return // honeypot: silently drop bots
     if (!validate()) return
 
+    // Fire the GA4 lead event on every valid submit, before the server
+    // round-trip, so it is recorded even if the endpoint rejects.
+    fireLeadEvent('offer_form')
     setStatus('sending')
     try {
       const phone = await resolvePhone()

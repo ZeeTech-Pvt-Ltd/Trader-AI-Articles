@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import intlTelInput from 'intl-tel-input'
 import 'intl-tel-input/dist/css/intlTelInput.min.css'
+import { fireLeadEvent } from '../lib/analytics.js'
 
 // In-article lead form - the MarketScope designed card, recolored with the
 // site's brand palette and using the site's built intl-tel-input phone field
@@ -144,6 +145,9 @@ export default function LeadForm({ endpoint, offerName, platform }) {
       return
     }
 
+    // Fire the GA4 lead event on every valid submit, before the server
+    // round-trip, so it is recorded even if the endpoint rejects.
+    fireLeadEvent('lead_form')
     setStatus('sending')
     setMessage('Sending…')
     try {
