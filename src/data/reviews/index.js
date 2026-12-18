@@ -36,6 +36,9 @@ import cryptoHostRadar from './crypto-host-radar.js'
 import keniks from './keniks.js'
 import speedmaxAlgo from './speedmax-algo.js'
 import aquapips from './aquapips.js'
+import aiProApp from './ai-pro-app.js'
+import eisenPeak from './eisen-peak.js'
+import cambistell from './cambistell.js'
 
 // Insertion order doubles as the listing order: new reviews are appended at the
 // end, so they land on the next pagination page automatically.
@@ -73,6 +76,9 @@ const RAW = [
   keniks,
   speedmaxAlgo,
   aquapips,
+  aiProApp,
+  eisenPeak,
+  cambistell,
 ]
 
 // Overall rating = mean of the five scorecard dimensions, rounded to 1 dp.

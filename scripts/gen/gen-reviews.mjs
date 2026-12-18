@@ -249,6 +249,9 @@ if (generatedSources.length) {
   // net for crawl corruption.
   const uniqueSlugs = new Set()
   for (const cat of generatedSources) for (const e of cat.entries) uniqueSlugs.add(e.slug)
+  // Handwritten reviews replace their catalog entries, so the expected total
+  // counts each handwritten slug once.
+  for (const r of handwritten) uniqueSlugs.delete(r.slug)
   const expected = handwritten.length + uniqueSlugs.size
   check(all.length === expected, `total articles ${all.length} != expected ${expected}`)
   check(all.length >= 2450 && all.length <= 4500, `total articles ${all.length} outside 2450-4500`)
