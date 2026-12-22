@@ -43,6 +43,8 @@ import westiQuant from './westi-quant.js'
 import nordenCoreAi from './norden-core-ai.js'
 import auroraFinspire from './aurora-finspire.js'
 import fundsmartAi from './fundsmart-ai.js'
+import ivoryKapitmoor from './ivory-kapitmoor.js'
+import truteraTrade from './trutera-trade.js'
 
 // Insertion order doubles as the listing order: new reviews are appended at the
 // end, so they land on the next pagination page automatically.
@@ -87,6 +89,8 @@ const RAW = [
   nordenCoreAi,
   auroraFinspire,
   fundsmartAi,
+  ivoryKapitmoor,
+  truteraTrade,
 ]
 
 // Overall rating = mean of the five scorecard dimensions, rounded to 1 dp.
