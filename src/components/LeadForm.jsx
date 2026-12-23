@@ -178,12 +178,7 @@ export default function LeadForm({ endpoint, offerName, platform }) {
         if (data?.message) err.downstreamMessage = data.message
         throw err
       }
-      // The endpoint returns the broker signup URL on success; take the
-      // visitor straight there. Fall back to the thank-you page if absent.
-      if (data?.status === 'success' && data?.redirectUrl) {
-        window.location.href = data.redirectUrl
-        return
-      }
+      // Successful submission always takes the visitor to the thank-you page.
       router.push('/thank-you')
     } catch (err) {
       // Surface the real reason from the endpoint so failed registrations
