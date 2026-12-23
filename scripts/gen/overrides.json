@@ -862,5 +862,8 @@
   },
   "3commas": {
     "leadFormEndpoint": "https://meridianc-au.com/webactive-gb.php"
+  },
+  "kairos-markets": {
+    "minimumDeposit": "US$250"
   }
 }
