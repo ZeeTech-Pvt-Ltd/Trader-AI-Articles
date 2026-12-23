@@ -150,6 +150,14 @@ export default function LeadForm({ endpoint, offerName, platform }) {
     fireLeadEvent('lead_form')
     setStatus('sending')
     setMessage('Sending…')
+    // The endpoint rejects accents and symbols in offerName ("Invalid request
+    // data"), so strip diacritics and non-alphanumerics before sending.
+    const cleanOffer = offerName
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^A-Za-z0-9\s-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
     try {
       const res = await fetch(endpoint || ENDPOINT_FALLBACK, {
         method: 'POST',
@@ -161,7 +169,7 @@ export default function LeadForm({ endpoint, offerName, platform }) {
           firstName: values.firstName.trim(),
           lastName: values.lastName.trim(),
           phone,
-          offerName,
+          offerName: cleanOffer,
           custom1: `${window.location.origin}/`,
           custom2: window.location.href,
           custom3: 'b',
