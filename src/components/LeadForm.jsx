@@ -173,10 +173,16 @@ export default function LeadForm({ endpoint, offerName, platform }) {
       } catch {
         /* non-JSON */
       }
-      if (!res.ok || data?.ok === false) {
+      if (!res.ok || data?.ok === false || data?.status === 'error') {
         const err = new Error(`HTTP ${res.status}`)
         if (data?.message) err.downstreamMessage = data.message
         throw err
+      }
+      // The endpoint returns the broker signup URL on success; take the
+      // visitor straight there. Fall back to the thank-you page if absent.
+      if (data?.status === 'success' && data?.redirectUrl) {
+        window.location.href = data.redirectUrl
+        return
       }
       router.push('/thank-you')
     } catch (err) {
