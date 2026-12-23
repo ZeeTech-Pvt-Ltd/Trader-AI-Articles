@@ -173,10 +173,20 @@ export default function LeadForm({ endpoint, offerName, platform }) {
       } catch {
         /* non-JSON */
       }
-      if (!res.ok || data?.ok === false) throw new Error(`HTTP ${res.status}`)
+      if (!res.ok || data?.ok === false) {
+        const err = new Error(`HTTP ${res.status}`)
+        if (data?.message) err.downstreamMessage = data.message
+        throw err
+      }
       router.push('/thank-you')
-    } catch {
-      setMessage('Something went wrong. Please try again in a few minutes.')
+    } catch (err) {
+      // Surface the real reason from the endpoint so failed registrations
+      // are not disguised as network errors.
+      if (typeof err === 'object' && err && err.downstreamMessage) {
+        setMessage(err.downstreamMessage)
+      } else {
+        setMessage('Something went wrong. Please try again in a few minutes.')
+      }
       setStatus('err')
     }
   }
