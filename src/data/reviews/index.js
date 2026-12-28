@@ -47,6 +47,8 @@ import ivoryKapitmoor from './ivory-kapitmoor.js'
 import truteraTrade from './trutera-trade.js'
 import stakeli from './stakeli.js'
 import meerDividbrook from './meer-dividbrook.js'
+import etoro from './etoro.js'
+import quantumAi from './quantum-ai.js'
 
 // Insertion order doubles as the listing order: new reviews are appended at the
 // end, so they land on the next pagination page automatically.
@@ -95,6 +97,8 @@ const RAW = [
   truteraTrade,
   stakeli,
   meerDividbrook,
+  etoro,
+  quantumAi,
 ]
 
 // Overall rating = mean of the five scorecard dimensions, rounded to 1 dp.
