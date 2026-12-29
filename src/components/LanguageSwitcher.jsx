@@ -18,6 +18,23 @@ function pathFor(pathname, lang) {
   return lang === 'en' ? `/${clean}` : `/${lang}${clean ? `/${clean}` : ''}`
 }
 
+// Real flag images (flagcdn) - flag emojis do not render on Windows, which
+// is why they showed as plain letters.
+function Flag({ code, size }) {
+  const height = Math.round(size * 0.667)
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`https://flagcdn.com/w${size}/${code}.png`}
+      alt=""
+      width={size}
+      height={height}
+      loading="lazy"
+      style={{ borderRadius: 2, objectFit: 'cover' }}
+    />
+  )
+}
+
 export default function LanguageSwitcher() {
   const pathname = usePathname()
   const router = useRouter()
@@ -49,7 +66,7 @@ export default function LanguageSwitcher() {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <span aria-hidden="true">{active?.flag}</span> {active?.code.toUpperCase()}
+        <Flag code={active?.code ?? 'gb'} size={20} /> {active?.code.toUpperCase()}
       </button>
       {open && (
         <ul className="lang-switch__menu" role="listbox">
@@ -60,7 +77,7 @@ export default function LanguageSwitcher() {
                 className={l.code === lang ? 'is-active' : ''}
                 onClick={() => choose(l.code)}
               >
-                <span aria-hidden="true">{l.flag}</span> {l.name}
+                <Flag code={l.code} size={20} /> {l.name}
               </button>
             </li>
           ))}
