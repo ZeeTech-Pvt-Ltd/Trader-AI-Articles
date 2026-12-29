@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { RATING_DIMENSIONS } from '../data/site.js'
+import { uiFor } from '../data/translations/ui.js'
 import ReviewCard from './ReviewCard.jsx'
 import Stars from './Stars.jsx'
 import VerdictChip from './VerdictChip.jsx'
@@ -17,7 +18,8 @@ function initials(name) {
     .toUpperCase()
 }
 
-export default function HomeSections({ page, pageReviews, totalPages, featuredReview, stats }) {
+export default function HomeSections({ page, pageReviews, totalPages, featuredReview, stats, t, lang }) {
+  t = t ?? uiFor('en')
   const isFirstPage = page === 1
 
   return (
@@ -28,24 +30,16 @@ export default function HomeSections({ page, pageReviews, totalPages, featuredRe
           <section className="hero">
             <div className="container">
               <div className="hero__main">
-                <span className="kicker">2026 Review Roundup</span>
-                <h1 className="hero__title">
-                  Trader AI reviews that read the fine print{' '}
-                  <em>so you don&rsquo;t have to.</em>
-                </h1>
-                <p className="hero__deck">
-                  Every AI trading platform promises automation, accuracy and security. Very
-                  few publish a licence number. We read every page they publish, check the
-                  age and ownership of their domain, and look for any independent trace.
-                  Then we publish a verdict and the evidence.
-                </p>
+                <span className="kicker">{t.heroKicker}</span>
+                <h1 className="hero__title">{t.heroTitle}</h1>
+                <p className="hero__deck">{t.heroDeck}</p>
                 <div className="hero__actions">
                   <a className="btn btn--green" href="#reviews">
-                    Browse all reviews
+                    {t.browseReviews}
                     <Icon name="chevron" size={15} />
                   </a>
                   <a className="btn btn--outline" href="#method">
-                    How we rate
+                    {t.howWeRate}
                   </a>
                 </div>
               </div>
@@ -116,7 +110,7 @@ export default function HomeSections({ page, pageReviews, totalPages, featuredRe
       {/* ---- review grid (paginated + search) ---- */}
       <section className="section" id="reviews">
         <div className="container">
-          <SearchGrid page={page} totalPages={totalPages} initialReviews={pageReviews} />
+          <SearchGrid page={page} totalPages={totalPages} initialReviews={pageReviews} t={t} lang={lang} />
         </div>
       </section>
 
@@ -125,8 +119,8 @@ export default function HomeSections({ page, pageReviews, totalPages, featuredRe
         <section className="section section--deep" id="method">
           <div className="container">
             <SectionHead
-              kicker="Methodology"
-              title="How we rate"
+              kicker={t.methodologyKicker}
+              title={t.methodologyTitle}
               aside="Five criteria, one average"
             />
             <div className="how-rate__grid">

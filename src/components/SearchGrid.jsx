@@ -22,11 +22,13 @@ function pageWindow(page, totalPages) {
   return items
 }
 
-function Pagination({ page, totalPages }) {
+function Pagination({ page, totalPages, lang }) {
+  const base = lang ? `/${lang}` : ''
+  const hrefFor = (n) => (n === 1 ? `${base}/` : `${base}/page/${n}`)
   return (
     <nav className="pagination" aria-label="Reviews pages">
       {page > 1 && (
-        <Link className="pagination__link" href={page === 2 ? '/' : `/page/${page - 1}`}>
+        <Link className="pagination__link" href={hrefFor(page - 1)}>
           ← Previous
         </Link>
       )}
@@ -38,7 +40,7 @@ function Pagination({ page, totalPages }) {
         ) : (
           <Link
             key={item.n}
-            href={item.n === 1 ? '/' : `/page/${item.n}`}
+            href={hrefFor(item.n)}
             className={`pagination__num ${item.n === page ? 'is-active' : ''}`}
             aria-current={item.n === page ? 'page' : undefined}
           >
@@ -47,7 +49,7 @@ function Pagination({ page, totalPages }) {
         ),
       )}
       {page < totalPages && (
-        <Link className="pagination__link" href={`/page/${page + 1}`}>
+        <Link className="pagination__link" href={hrefFor(page + 1)}>
           Next →
         </Link>
       )}
@@ -59,7 +61,7 @@ const resultCap = 90
 
 // The search island: server-rendered cards hydrate as-is; on mobile the grid
 // re-slices to 10-per-page (matching the old 9/10 breakpoint behavior).
-export default function SearchGrid({ page, totalPages, initialReviews }) {
+export default function SearchGrid({ page, totalPages, initialReviews, t, lang }) {
   const [query, setQuery] = useState('')
   const [shown, setShown] = useState(initialReviews)
   const [archive, setArchive] = useState(null)
@@ -82,15 +84,16 @@ export default function SearchGrid({ page, totalPages, initialReviews }) {
   // waits a few seconds so it never competes with first paint.
   useEffect(() => {
     if (!compact && !searching) return
+    const manifestUrl = lang && lang !== 'en' ? `/translations/${lang}.manifest.json` : '/manifest.json'
     if (searching) {
-      loadManifest().then(setArchive).catch(() => {})
+      loadManifest(manifestUrl).then(setArchive).catch(() => {})
       return
     }
     const id = setTimeout(() => {
-      loadManifest().then(setArchive).catch(() => {})
+      loadManifest(manifestUrl).then(setArchive).catch(() => {})
     }, 3000)
     return () => clearTimeout(id)
-  }, [compact, searching])
+  }, [compact, searching, lang])
 
   // Recompute the displayed cards whenever query / breakpoint / archive change.
   useEffect(() => {
@@ -124,8 +127,8 @@ export default function SearchGrid({ page, totalPages, initialReviews }) {
   return (
     <>
       <SectionHead
-        kicker={page === 1 ? 'Latest reviews' : ''}
-        title={page === 1 ? 'Every platform we’ve reviewed' : 'More platform reviews'}
+        kicker={page === 1 ? (t?.latestKicker ?? 'Latest reviews') : ''}
+        title={page === 1 ? (t?.latestTitle ?? 'Every platform we’ve reviewed') : (t?.moreTitle ?? 'More platform reviews')}
         aside={
           searching
             ? resultCount > resultCap
@@ -172,7 +175,7 @@ export default function SearchGrid({ page, totalPages, initialReviews }) {
               </Reveal>
             ))}
           </div>
-          {!searching && <Pagination page={page} totalPages={totalPages} />}
+          {!searching && <Pagination page={page} totalPages={totalPages} lang={lang} />}
         </>
       )}
     </>
