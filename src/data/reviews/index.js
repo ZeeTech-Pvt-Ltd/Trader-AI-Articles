@@ -49,6 +49,11 @@ import stakeli from './stakeli.js'
 import meerDividbrook from './meer-dividbrook.js'
 import etoro from './etoro.js'
 import quantumAi from './quantum-ai.js'
+import crestSharemontary from './crest-sharemontary.js'
+import yieldorance from './yieldorance.js'
+import deftrada from './deftrada.js'
+import giltedgeAi from './giltedge-ai.js'
+import capithavenGpt from './capithaven-gpt.js'
 
 // Insertion order doubles as the listing order: new reviews are appended at the
 // end, so they land on the next pagination page automatically.
@@ -99,6 +104,11 @@ const RAW = [
   meerDividbrook,
   etoro,
   quantumAi,
+  crestSharemontary,
+  yieldorance,
+  deftrada,
+  giltedgeAi,
+  capithavenGpt,
 ]
 
 // Overall rating = mean of the five scorecard dimensions, rounded to 1 dp.
