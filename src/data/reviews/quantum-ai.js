@@ -14,6 +14,12 @@ export default {
   byline: 'Chris Coverdale',
   accent: '#7c3aed',
   verdict: 'SAFE - WITH CONDITIONS',
+  regulatorLinks: [
+    { label: 'FCA Warning List', url: 'https://www.fca.org.uk/news/warnings' },
+    { label: 'ASIC Warning List', url: 'https://moneysmart.gov.au/companies-you-should-not-deal-with' },
+    { label: 'BaFin Consumer Warnings', url: 'https://www.bafin.de/EN/Verbraucher/Warnungen/warnungen_node_en.html' },
+    { label: 'IOSCO Investor Alerts', url: 'https://www.iosco.org/investor_protection/?subsection=investor_alerts_portal' },
+  ],
   targetMarket: 'Global, with geo-restrictions in the fine print',
   minimumDeposit: 'US$250',
   depositMethods: 'Bank cards, bank transfer, e-wallets',

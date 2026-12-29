@@ -3264,3 +3264,12 @@ main:has(.funnel-cta) ~ .footer {
 #ms-lead .phone-iti .iti__tel-input,#ms-lead .phone-iti input[type=tel]{width:100%;min-height:48px;font:inherit;font-size:16px;color:var(--msl-ink);background:var(--msl-bg);border:1.5px solid var(--msl-line);border-radius:12px;padding:12px 13px;padding-left:78px}
 @media(max-width:480px){#ms-lead .msl-top h3{font-size:20px}#ms-lead .msl-top,#ms-lead .msl-body{padding-left:16px;padding-right:16px}#ms-lead .msl-row{gap:10px}}
 @media(max-width:340px){#ms-lead .msl-row{grid-template-columns:1fr}}
+
+/* ---------- regulator warning-list links ---------- */
+
+.regulator-links{background:#fff8f2;border:1px solid #f3d9c2;border-radius:14px;padding:20px 22px;margin:24px 0}
+.regulator-links__title{margin:0 0 8px;font-size:18px;font-weight:800}
+.regulator-links__sub{margin:0 0 14px;font-size:14px;color:#66727f;line-height:1.5}
+.regulator-links__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 14px}
+.regulator-links__list a{font-size:14px;font-weight:700;color:#b84c0f}
+.regulator-links__list a:hover{text-decoration:underline}

@@ -55,7 +55,7 @@ const BODY_FIELDS = [
   'tagline', 'seoTitle', 'seoDescription', 'deck', 'targetMarket',
   'depositMethods', 'support', 'intro', 'whatItClaims', 'whatWeChecked',
   'steps', 'pros', 'cons', 'redFlags', 'faqs', 'bottomLine', 'domain',
-  'leadFormEndpoint',
+  'leadFormEndpoint', 'regulatorLinks',
 ]
 const CHUNK_SIZE = 10
 const manifestOnly = process.argv.includes('--manifest-only')

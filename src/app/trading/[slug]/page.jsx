@@ -224,6 +224,25 @@ export default async function ReviewArticlePage({ params }) {
               ))}
             </div>
 
+            {review.regulatorLinks?.length > 0 && (
+              <div className="regulator-links">
+                <h2 className="regulator-links__title">Check the regulator&apos;s warning lists</h2>
+                <p className="regulator-links__sub">
+                  Before you fund anything, search the official warning lists. If this platform
+                  appears on any of them, do not proceed.
+                </p>
+                <ul className="regulator-links__list">
+                  {review.regulatorLinks.map((link, i) => (
+                    <li key={i}>
+                      <a href={link.url} target="_blank" rel="noopener noreferrer nofollow">
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             <div className="final-card">
               <span className="final-card__num">{review.rating.toFixed(1)}</span>
               <Stars value={review.rating} style={{ fontSize: 18 }} />
