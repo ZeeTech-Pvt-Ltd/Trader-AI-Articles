@@ -16,9 +16,9 @@ export default {
   accent: '#0369a1',
   verdict: 'SAFE - WITH CONDITIONS',
   regulatorLinks: [
-    { label: 'FCA Warning List', url: 'https://www.fca.org.uk/news/warnings' },
+    { label: 'FCA Register search: eToro', url: 'https://register.fca.org.uk/s/search?q=eToro' },
     { label: 'ASIC Warning List', url: 'https://moneysmart.gov.au/companies-you-should-not-deal-with' },
-    { label: 'BaFin Consumer Warnings', url: 'https://www.bafin.de/EN/Verbraucher/Warnungen/warnungen_node_en.html' },
+    { label: 'BaFin search: eToro', url: 'https://www.bafin.de/SiteGlobals/Forms/Suche/Expertensuche/Servicesuche_Formular.html?templateQueryString=eToro&nn=154242' },
     { label: 'IOSCO Investor Alerts', url: 'https://www.iosco.org/investor_protection/?subsection=investor_alerts_portal' },
   ],
   targetMarket: 'Global, with country and product limits',
