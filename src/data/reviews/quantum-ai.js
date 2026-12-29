@@ -15,7 +15,7 @@ export default {
   accent: '#7c3aed',
   verdict: 'SAFE - WITH CONDITIONS',
   regulatorLinks: [
-    { label: 'FCA Warning List search: Quantum AI', url: 'https://www.fca.org.uk/news/warnings?keyword=quantum%20ai' },
+    { label: 'FCA Warning List', url: 'https://www.fca.org.uk/news/warnings/quantum-ai' },
     { label: 'ASIC Warning List', url: 'https://moneysmart.gov.au/companies-you-should-not-deal-with' },
     { label: 'BaFin search: Quantum AI', url: 'https://www.bafin.de/SiteGlobals/Forms/Suche/Expertensuche/Servicesuche_Formular.html?templateQueryString=quantum+ai&nn=154242' },
     { label: 'IOSCO Investor Alerts', url: 'https://www.iosco.org/investor_protection/?subsection=investor_alerts_portal' },
