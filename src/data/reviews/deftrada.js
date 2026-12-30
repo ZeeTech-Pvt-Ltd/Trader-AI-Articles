@@ -13,6 +13,7 @@ export default {
   date: 'Dec 29, 2026',
   readTime: '10 min read',
   byline: 'Chris Coverdale',
+  banner: 'b-dark-300x250',
   accent: '#7c2d12',
   verdict: 'CAUTION',
   regulatorLinks: [

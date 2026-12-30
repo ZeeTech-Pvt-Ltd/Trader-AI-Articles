@@ -5,6 +5,7 @@ import { readArchive, getReviewByPath, getReviewBySlug, getReviewFull } from '..
 import { jsonld, reviewJsonLd, breadcrumbJsonLd } from '../../../lib/seo.js'
 import CtaButton from '../../../components/CtaButton.jsx'
 import LeadFormLoader from '../../../components/LeadFormLoader.jsx'
+import BannerAd from '../../../components/BannerAd.jsx'
 import VerdictChip from '../../../components/VerdictChip.jsx'
 import Stars from '../../../components/Stars.jsx'
 import Scorecard from '../../../components/Scorecard.jsx'
@@ -254,6 +255,10 @@ export default async function ReviewArticlePage({ params }) {
               </p>
               <CtaButton label="Open Your Free Account" to={ctaUrl} />
             </div>
+
+            {/* Promo banner above the form on the first ten reviews; same
+                position on every page, CTA-only link to vectorai360.com. */}
+            {review.banner && <BannerAd banner={review.banner} name={review.name} />}
 
             {/* In-article lead form on every review page; the offer name
                 follows the review's keyword. Kept under its own anchor id so

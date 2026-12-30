@@ -1,0 +1,36 @@
+/* Promo banner with a CTA-only hotspot (the rest of the image is inert). */
+
+.banner-ad {
+  position: relative;
+  margin: 24px 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.banner-ad img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Transparent link over the banner's CTA button area (bottom-center band).
+   Only this hotspot navigates to the campaign link. */
+.banner-ad__cta {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 5%;
+  height: 17%;
+  display: block;
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .banner-ad__cta {
+    left: 18%;
+    right: 18%;
+    bottom: 4%;
+    height: 20%;
+  }
+}

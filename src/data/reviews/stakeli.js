@@ -12,6 +12,7 @@ export default {
   date: 'Dec 23, 2026',
   readTime: '10 min read',
   byline: 'Chris Coverdale',
+  banner: 'b-light-728x90',
   accent: '#1d4ed8',
   verdict: 'SAFE - WITH CONDITIONS',
   targetMarket: 'Global, with geo-restrictions in the fine print',
