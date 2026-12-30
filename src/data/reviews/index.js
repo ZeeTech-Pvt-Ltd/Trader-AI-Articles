@@ -50,6 +50,7 @@ import meerDividbrook from './meer-dividbrook.js'
 import etoro from './etoro.js'
 import quantumAi from './quantum-ai.js'
 import crestSharemontary from './crest-sharemontary.js'
+import finoraAi from './finora-ai.js'
 import yieldorance from './yieldorance.js'
 import deftrada from './deftrada.js'
 import giltedgeAi from './giltedge-ai.js'
@@ -105,6 +106,7 @@ const RAW = [
   etoro,
   quantumAi,
   crestSharemontary,
+  finoraAi,
   yieldorance,
   deftrada,
   giltedgeAi,
