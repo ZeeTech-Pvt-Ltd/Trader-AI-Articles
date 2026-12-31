@@ -51,6 +51,8 @@ import etoro from './etoro.js'
 import quantumAi from './quantum-ai.js'
 import crestSharemontary from './crest-sharemontary.js'
 import finoraAi from './finora-ai.js'
+import polymarket from './polymarket.js'
+import bitget from './bitget.js'
 import yieldorance from './yieldorance.js'
 import deftrada from './deftrada.js'
 import giltedgeAi from './giltedge-ai.js'
@@ -107,6 +109,8 @@ const RAW = [
   quantumAi,
   crestSharemontary,
   finoraAi,
+  polymarket,
+  bitget,
   yieldorance,
   deftrada,
   giltedgeAi,
