@@ -55,21 +55,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${jakarta.variable} ${inter.className} ${mono.className}`}>
       <body>
-        {/* Google Tag Manager: dataLayer first, then the container script.
-            Loaded early in the body so tags can fire as soon as possible. */}
+        {/* Google Tag Manager, exactly as provided */}
         <script
-          dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || [];` }}
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
+          }}
         />
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WLFXTKBT" />
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-WLFXTKBT"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-            title=""
-          />
-        </noscript>
 
         {/* Marks JS availability so Reveal keeps server content visible without it */}
         <Script id="js-bootstrap" strategy="beforeInteractive">
