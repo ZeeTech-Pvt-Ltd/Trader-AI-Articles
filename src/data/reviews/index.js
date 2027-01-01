@@ -52,6 +52,9 @@ import quantumAi from './quantum-ai.js'
 import crestSharemontary from './crest-sharemontary.js'
 import finoraAi from './finora-ai.js'
 import polymarket from './polymarket.js'
+import revolut from './revolut.js'
+import gcash from './gcash.js'
+import fxalchemist from './fxalchemist.js'
 import bitget from './bitget.js'
 import yieldorance from './yieldorance.js'
 import deftrada from './deftrada.js'
@@ -110,6 +113,9 @@ const RAW = [
   crestSharemontary,
   finoraAi,
   polymarket,
+  revolut,
+  gcash,
+  fxalchemist,
   bitget,
   yieldorance,
   deftrada,
